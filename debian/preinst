@@ -1,0 +1,12 @@
+#!/bin/sh
+# A git clone and a package are not mixed in /opt/GSM/transceiver.
+set -e
+case "$1" in
+    install|upgrade)
+        if [ -d /opt/GSM/transceiver/.git ]; then
+            echo "osmo-banc-transceiver: /opt/GSM/transceiver is a git clone; the package does not install over it" >&2
+            exit 1
+        fi ;;
+esac
+#DEBHELPER#
+exit 0
